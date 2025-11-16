@@ -1,0 +1,45 @@
+<nav class="nav">
+  <a class="nav__logo" href="/">Jialin's Blog</a>
+
+  <div class="nav__links">
+    <a href="/">Home</a>
+    <a href="/blogs/">Blogs</a>
+    <a href="/gallery/">Gallery</a>
+  </div>
+</nav>
+
+<style>
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 900px;
+    margin: 1.5rem auto 2rem;
+    padding: 0 1rem;
+  }
+
+  .nav__logo {
+    font-weight: 700;
+    font-size: 1.25rem;
+    text-decoration: none;
+    color: #111;
+  }
+
+  .nav__links {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .nav__links a {
+    text-decoration: none;
+    color: #333;
+    padding-bottom: 2px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+  }
+
+  .nav__links a:hover {
+    border-bottom: 2px solid #444;
+    color: #111;
+  }
+</style>

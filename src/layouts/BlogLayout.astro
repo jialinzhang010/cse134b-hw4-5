@@ -1,0 +1,9 @@
+---
+import SiteLayout from "./SiteLayout.astro";
+const { pageTitle } = Astro.props;
+---
+
+<SiteLayout pageTitle={pageTitle}>
+  <h1>{pageTitle}</h1>
+  <slot />
+</SiteLayout>

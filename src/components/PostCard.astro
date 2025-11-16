@@ -1,0 +1,78 @@
+---
+type PostCardProps = {
+  href?: string;
+  title?: string;
+  description?: string;
+  pubDate?: string;
+  tags?: string;
+};
+
+const {
+  href = "#",
+  title = "Untitled post",
+  description = "",
+  pubDate,
+  tags,
+} = Astro.props as PostCardProps;
+
+const formattedDate = pubDate
+  ? new Date(pubDate).toLocaleDateString("en-US", {
+      dateStyle: "medium",
+    })
+  : null;
+---
+
+<article class="post-card">
+  <a class="post-card__link" href={href}>
+    <h3 class="post-card__title">{title}</h3>
+  </a>
+  {description && <p class="post-card__description">{description}</p>}
+  <p class="post-card__meta">
+    {pubDate && (
+      <time class="post-card__date" datetime={pubDate}>
+        {formattedDate ?? pubDate}
+      </time>
+    )}
+    {tags && <span class="post-card__tag">{tag}</span>}
+  </p>
+</article>
+
+<style>
+  .post-card {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid #d0d7de;
+    border-radius: 0.75rem;
+    background: #fff;
+    box-shadow: 0 5px 15px rgba(15, 23, 42, 0.08);
+  }
+
+  .post-card__link {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .post-card__title {
+    margin: 0 0 0.35rem 0;
+  }
+
+  .post-card__description {
+    margin: 0 0 0.75rem 0;
+    color: #475569;
+  }
+
+  .post-card__meta {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: #475569;
+    align-items: center;
+  }
+
+  .post-card__tag {
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background-color: #e0f2fe;
+    color: #0369a1;
+  }
+</style>

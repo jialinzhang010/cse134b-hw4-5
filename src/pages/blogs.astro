@@ -1,23 +1,26 @@
 ---
-import Navigation from "./components/Navigation.astro";
+import BlogLayout from "../layouts/BlogLayout.astro";
+import PostCard from "../components/PostCard.astro";
+
+const posts = await Astro.glob("./posts/*.md");
+
+posts.sort(
+  (a, b) => new Date(b.frontmatter.pubDate).getTime() - new Date(a.frontmatter.pubDate).getTime()
+);
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>My Blogs</title>
-  </head>
-  <body>
-    <Navigation />
-    <h1>My Blogs</h1>
-    <p>Content mostly borrowed from Astro Docs</p>
-    <ul>
-      <li><a href="/posts/post-1/">Post 1</a></li>
-      <li><a href="/posts/post-2/">Post 2</a></li>
-      <li><a href="/posts/post-3/">Post 3</a></li>
-    </ul>
-  </body>
-</html>
+<BlogLayout pageTitle="My Blogs">
+  <p>
+    Content mostly borrowed from Astro Docs, extended by Jialin for CSE 134B HW4 Part 5.
+  </p>
+
+  {posts.map((post) => (
+    <PostCard
+      href={post.url}
+      title={post.frontmatter.title}
+      description={post.frontmatter.description}
+      date={post.frontmatter.pubDate}
+      image={post.frontmatter.image}
+    />
+  ))}
+</BlogLayout>

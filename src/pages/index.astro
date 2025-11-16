@@ -1,28 +1,19 @@
 ---
-import Navigation from "./components/Navigation.astro";
-const name = "Ethan";
-const pageTitle = "Ethan's Blog Page";
+import BlogLayout from "../layouts/BlogLayout.astro";
+
+const name = "Jialin";
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>{pageTitle}</title>
-  </head>
-  <body>
-    <Navigation />
-    <h1>Welcome to {name}'s page!</h1>
-    <p>
-      I am working through Astro's introductory tutorial. This is the second
-      page on my website, and it's the first one I built myself!
-    </p>
+<BlogLayout pageTitle="Home">
+  <h2>Welcome to {name}'s page!</h2>
 
-    <p>
-      This site will update as I complete more of the tutorial, so keep checking
-      back and see how my journey is going!
-    </p>
-  </body>
-</html>
+  <p>
+    I am working through Astro's introductory tutorial. This is the second
+    page on my website, and it's the first one I built myself!
+  </p>
+
+  <p>
+    This site will update as I complete more of the tutorial, so keep checking
+    back and see how my journey is going!
+  </p>
+</BlogLayout>
